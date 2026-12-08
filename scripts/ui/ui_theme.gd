@@ -5,8 +5,9 @@ extends RefCounted
 static var title_font: Font
 static var body_font: Font
 
-## Celular e tablet: textos e cartas maiores. No PC, "-- --mobile-ui" simula para testar.
-static var mobile: bool = OS.has_feature("mobile") or OS.get_cmdline_user_args().has("--mobile-ui")
+## Celular, tablet e portáteis (R36S, etiqueta "handheld" na exportação): textos e cartas maiores.
+## No PC, "-- --mobile-ui" simula para testar.
+static var mobile: bool = OS.has_feature("mobile") or OS.has_feature("handheld") or OS.get_cmdline_user_args().has("--mobile-ui")
 
 
 ## Tamanho de fonte para o aparelho: no celular o texto comum cresce ~27% e os títulos médios, um pouco.
