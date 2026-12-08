@@ -42,7 +42,7 @@ func _check(label: String, value: bool, setter: Callable) -> void:
 	var c := CheckBox.new()
 	c.text = label
 	c.button_pressed = value
-	c.add_theme_font_size_override("font_size", 17)
+	c.add_theme_font_size_override("font_size", UiTheme.fs(17))
 	c.toggled.connect(func(v: bool):
 		setter.call(v)
 		Settings.apply())

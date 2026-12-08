@@ -45,7 +45,7 @@ func _draw() -> void:
 	draw_rect(r, border, false, 2.0 if block > 0 else 1.0)
 	var font := get_theme_default_font()
 	var text := "%d / %d" % [hp, max_hp]
-	var fs := 14
+	var fs := UiTheme.fs(14)
 	var tw := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 	var pos := Vector2((size.x - tw) * 0.5, size.y * 0.5 + fs * 0.35)
 	draw_string_outline(font, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 4, Palette.CHARCOAL_DEEP)
@@ -54,5 +54,5 @@ func _draw() -> void:
 		var shield_rect := Rect2(Vector2(-14, -4), Vector2(30, 30))
 		ProceduralArt.draw_icon(self, &"shield", shield_rect, Palette.PETROL)
 		var bt := str(block)
-		var bw := font.get_string_size(bt, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
-		draw_string(font, shield_rect.get_center() + Vector2(-bw * 0.5, 5), bt, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Palette.PAPER)
+		var bw := font.get_string_size(bt, HORIZONTAL_ALIGNMENT_LEFT, -1, UiTheme.fs(14)).x
+		draw_string(font, shield_rect.get_center() + Vector2(-bw * 0.5, 5), bt, HORIZONTAL_ALIGNMENT_LEFT, -1, UiTheme.fs(14), Palette.PAPER)

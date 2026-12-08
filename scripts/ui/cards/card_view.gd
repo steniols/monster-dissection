@@ -135,11 +135,12 @@ func _build() -> void:
 	box.add_child(name_margin)
 
 	_art = MotifArt.new()
-	_art.custom_minimum_size = Vector2(0, 80)
+	_art.custom_minimum_size = Vector2(0, 62 if UiTheme.mobile else 80)
 	_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_child(_art)
 
 	_type_label = UiTheme.make_label("", 11, Palette.INK_SOFT)
+	_type_label.add_theme_font_size_override("font_size", 11) # o espaço vai para o texto da carta
 	_type_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(_type_label)
 
@@ -155,6 +156,7 @@ func _build() -> void:
 	box.add_child(plate)
 
 	_origin = UiTheme.make_label("", 10, Palette.INK_SOFT)
+	_origin.add_theme_font_size_override("font_size", 10) # no celular não cresce: nomes longos seriam cortados
 	_origin.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_origin.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_origin.clip_text = true
@@ -203,7 +205,7 @@ func _fit_desc() -> void:
 			others += (c as Control).get_combined_minimum_size().y
 	others += box.get_theme_constant("separation") * (box.get_child_count() - 1)
 	var avail := CARD_SIZE.y - 14.0 - others - 10.0
-	for fs in [12, 11, 10, 9]:
+	for fs in ([15, 14, 13, 12, 11, 10, 9] if UiTheme.mobile else [12, 11, 10, 9]):
 		_desc.add_theme_font_size_override("normal_font_size", fs)
 		_desc.add_theme_font_size_override("bold_font_size", fs)
 		if _desc.get_content_height() <= avail:
@@ -214,7 +216,7 @@ func _fit_desc() -> void:
 func _fit_name() -> void:
 	var font: Font = UiTheme.title_font if UiTheme.title_font != null else get_theme_default_font()
 	var avail := CARD_SIZE.x - 16.0 - 24.0
-	var fs := 15
+	var fs := 16 if UiTheme.mobile else 15
 	while fs > 10 and font.get_string_size(data.display_name, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > avail:
 		fs -= 1
 	_name_label.add_theme_font_size_override("font_size", fs)

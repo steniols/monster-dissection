@@ -59,6 +59,9 @@ func _build_ui() -> void:
 	root.offset_right = -24
 	root.offset_top = 16
 	root.offset_bottom = -16
+	if UiTheme.mobile: # texto maior: aproveita mais a altura
+		root.offset_top = 8
+		root.offset_bottom = -8
 	root.add_theme_constant_override("separation", 20)
 	add_child(root)
 
@@ -121,7 +124,7 @@ func _build_ui() -> void:
 	# --- Direita: partes ----------------------------------------------------
 	var right := VBoxContainer.new()
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	right.add_theme_constant_override("separation", 10)
+	right.add_theme_constant_override("separation", 6 if UiTheme.mobile else 10)
 	root.add_child(right)
 
 	_incisions_label = UiTheme.make_label("", 18, Palette.BONE_LIGHT, true)
@@ -198,7 +201,7 @@ func _make_part_row(p: AnatomyPart) -> Button:
 	var b := Button.new()
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.custom_minimum_size.y = 40
-	b.add_theme_font_size_override("font_size", 15)
+	b.add_theme_font_size_override("font_size", UiTheme.fs(15))
 	var result := ""
 	if session.results.has(p.id):
 		result = "  ✓ extraída" if session.results[p.id] else "  ✗ rompida"
@@ -331,9 +334,11 @@ func _show_summary() -> void:
 		var l := UiTheme.make_label("Nenhuma parte foi preservada desta vez.", 18, Palette.TEXT_DIM)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		box.add_child(l)
-		var b := UiTheme.make_button("Continuar", _done, 220)
+		var b := UiTheme.make_button("Continuar", _done, 260)
+		b.custom_minimum_size.y = 56
 		b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		box.add_child(b)
+		b.grab_focus()
 		return
 
 	var names: PackedStringArray = []
@@ -424,8 +429,8 @@ class RegionMarker:
 		if active:
 			var font := get_theme_default_font()
 			var at := Vector2(c.x + ring + 10, c.y + 6)
-			draw_string_outline(font, at, label, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, 5, Palette.CHARCOAL_DEEP)
-			draw_string(font, at, label, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Palette.PAPER)
+			draw_string_outline(font, at, label, HORIZONTAL_ALIGNMENT_LEFT, -1, UiTheme.fs(16), 5, Palette.CHARCOAL_DEEP)
+			draw_string(font, at, label, HORIZONTAL_ALIGNMENT_LEFT, -1, UiTheme.fs(16), Palette.PAPER)
 
 
 var _finished := false

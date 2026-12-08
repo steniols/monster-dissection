@@ -65,7 +65,7 @@ func _choice_button(c: EventChoice) -> Button:
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.custom_minimum_size.y = 52
 	b.text = c.label if c.description.is_empty() else "%s  —  %s" % [c.label, c.description]
-	b.add_theme_font_size_override("font_size", 16)
+	b.add_theme_font_size_override("font_size", UiTheme.fs(16))
 	b.disabled = not c.is_available(RunState.hp)
 	if b.disabled:
 		b.tooltip_text = "Vida insuficiente."

@@ -92,7 +92,7 @@ func _refresh() -> void:
 		var b := Button.new()
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.text = "(%d)  %s  ×%d" % [card.cost, card.display_name, counts[card.id]]
-		b.add_theme_font_size_override("font_size", 15)
+		b.add_theme_font_size_override("font_size", UiTheme.fs(15))
 		b.add_theme_color_override("font_color", Family.get_color(card.family) if card.family != Family.Id.NEUTRAL else Palette.PAPER)
 		b.tooltip_text = CardView._strip_bbcode(card.get_description())
 		b.pressed.connect(func():

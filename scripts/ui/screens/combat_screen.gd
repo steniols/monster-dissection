@@ -109,6 +109,9 @@ func _build_ui() -> void:
 	_monster_row.anchor_right = 0.86
 	_monster_row.anchor_top = 0.07
 	_monster_row.anchor_bottom = 0.64
+	if UiTheme.mobile: # sobe um pouco: as cartas da mão são maiores
+		_monster_row.anchor_top = 0.04
+		_monster_row.anchor_bottom = 0.615
 	add_child(_monster_row)
 
 	# mão
@@ -150,7 +153,7 @@ func _build_ui() -> void:
 	_discard_btn = UiTheme.make_button("", func(): _show_pile("Descarte", combat.discard_pile, false))
 	_exhaust_btn = UiTheme.make_button("", func(): _show_pile("Cartas banidas", combat.exhaust_pile, false))
 	for b in [_draw_btn, _discard_btn, _exhaust_btn]:
-		b.add_theme_font_size_override("font_size", 14)
+		b.add_theme_font_size_override("font_size", UiTheme.fs(14))
 		b.custom_minimum_size.y = 40
 		right.add_child(b)
 
@@ -393,7 +396,7 @@ func _show_end_overlay(victory: bool) -> void:
 		box.add_child(s)
 		var b := UiTheme.make_button("Retornar", Game.on_combat_lost, 300)
 		b.custom_minimum_size.y = 64
-		b.add_theme_font_size_override("font_size", 22)
+		b.add_theme_font_size_override("font_size", UiTheme.fs(22))
 		b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		box.add_child(b)
 		b.grab_focus()

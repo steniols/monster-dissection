@@ -1,6 +1,7 @@
 extends Node
 ## Abre cada tela e salva uma captura. Uso (precisa de janela, não headless):
 ##   Godot.exe --path . res://tools/screenshot_tour.tscn -- <pasta_de_saida>
+## Com `--mobile-ui` depois da pasta, usa os textos e cartas maiores e a proporção do celular. (`--tablet`: a do tablet)
 ## Faz backup e restaura o perfil e a expedição salva do jogador.
 
 var _out := "user://screenshots"
@@ -18,6 +19,10 @@ func _ready() -> void:
 		_backup = FileAccess.get_file_as_string(Profile.SAVE_PATH)
 	if FileAccess.file_exists(RunState.SAVE_PATH):
 		_run_backup = FileAccess.get_file_as_string(RunState.SAVE_PATH)
+	if UiTheme.mobile: # simula a tela do celular (20:9)
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+		DisplayServer.window_set_size(Vector2i(1280, 800) if args.has("--tablet") else Vector2i(1600, 720))
+		await _wait(0.5)
 	await _tour()
 	if _backup.is_empty():
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(Profile.SAVE_PATH))

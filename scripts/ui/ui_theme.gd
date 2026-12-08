@@ -5,6 +5,16 @@ extends RefCounted
 static var title_font: Font
 static var body_font: Font
 
+## Celular e tablet: textos e cartas maiores. No PC, "-- --mobile-ui" simula para testar.
+static var mobile: bool = OS.has_feature("mobile") or OS.get_cmdline_user_args().has("--mobile-ui")
+
+
+## Tamanho de fonte para o aparelho: no celular o texto comum cresce ~27% e os títulos médios, um pouco.
+static func fs(size: int) -> int:
+	if not mobile or size > 30:
+		return size
+	return roundi(size * 1.27) if size <= 20 else size + 4
+
 
 const TITLE_FONT_PATH := "res://assets/fonts/CormorantGaramond-Variable.ttf"
 const BODY_FONT_PATH := "res://assets/fonts/SourceSans3-Variable.ttf"
@@ -24,7 +34,7 @@ static func build() -> Theme:
 
 	var t := Theme.new()
 	t.default_font = body_font
-	t.default_font_size = 16
+	t.default_font_size = fs(16)
 
 	t.set_color("font_color", "Label", Palette.TEXT)
 
@@ -50,7 +60,7 @@ static func build() -> Theme:
 	t.set_color("font_pressed_color", "Button", Palette.BONE_LIGHT)
 	t.set_color("font_disabled_color", "Button", Palette.TEXT_DIM.darkened(0.2))
 	t.set_font("font", "Button", button_font)
-	t.set_font_size("font_size", "Button", 16)
+	t.set_font_size("font_size", "Button", fs(16))
 
 	# Caixas de seleção: respiro entre o quadrado e o texto, realce leve no hover
 	t.set_constant("h_separation", "CheckBox", 12)
@@ -131,7 +141,7 @@ static func panel_style(bg: Color, border: Color, border_width: int = 1, radius:
 static func make_label(text: String, size: int = 16, color: Color = Palette.TEXT, title: bool = false) -> Label:
 	var l := Label.new()
 	l.text = text
-	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_font_size_override("font_size", fs(size))
 	l.add_theme_color_override("font_color", color)
 	if title and title_font != null:
 		l.add_theme_font_override("font", title_font)
@@ -145,8 +155,8 @@ static func make_rich(bbcode: String, size: int = 15, color: Color = Palette.TEX
 	r.scroll_active = false
 	r.text = bbcode
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	r.add_theme_font_size_override("normal_font_size", size)
-	r.add_theme_font_size_override("bold_font_size", size)
+	r.add_theme_font_size_override("normal_font_size", fs(size))
+	r.add_theme_font_size_override("bold_font_size", fs(size))
 	r.add_theme_color_override("default_color", color)
 	return r
 
@@ -206,7 +216,7 @@ static func _add_menu_plates(t: Theme) -> void:
 			for key in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
 				t.set_color(key, type, text_colors[color])
 			t.set_font("font", type, title_font)
-			t.set_font_size("font_size", type, 19)
+			t.set_font_size("font_size", type, fs(19))
 
 
 ## Botão "Voltar ao laboratório" do topo das estações: mesma altura em todas as telas.

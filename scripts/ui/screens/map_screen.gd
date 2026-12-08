@@ -283,11 +283,11 @@ class ChoiceCard:
 		var bf := UiTheme.body_font if UiTheme.body_font != null else ThemeDB.fallback_font
 		var y := ar.end.y + 58.0
 		draw_string(tf, Vector2(r.position.x, y), node.get_type_name(), HORIZONTAL_ALIGNMENT_CENTER, W, 28, Palette.INK)
-		draw_string(bf, Vector2(r.position.x, y + 28), _subtitle(), HORIZONTAL_ALIGNMENT_CENTER, W, 16, Palette.INK_SOFT)
+		draw_string(bf, Vector2(r.position.x, y + 28), _subtitle(), HORIZONTAL_ALIGNMENT_CENTER, W, UiTheme.fs(16), Palette.INK_SOFT)
 		# o que vem depois
 		var nexts := _next_types()
 		if not nexts.is_empty():
-			draw_string(bf, Vector2(r.position.x, y + 66), "Leva a", HORIZONTAL_ALIGNMENT_CENTER, W, 13, Color(Palette.INK_SOFT, 0.8))
+			draw_string(bf, Vector2(r.position.x, y + 66), "Leva a", HORIZONTAL_ALIGNMENT_CENTER, W, UiTheme.fs(13), Color(Palette.INK_SOFT, 0.8))
 			var n := nexts.size()
 			var sx := r.position.x + W * 0.5 - (n * 34.0 - 6.0) * 0.5
 			for i in n:
@@ -636,9 +636,9 @@ class MapCanvas:
 			var tw := r.size.x - 84
 			draw_string(tf, Vector2(tx, r.position.y + 42), node.get_type_name(), HORIZONTAL_ALIGNMENT_LEFT, tw, 22, Palette.INK)
 			draw_line(Vector2(tx, r.position.y + 52), Vector2(r.end.x - 10, r.position.y + 52), Color(col.darkened(0.3), 0.7), 1.5)
-			draw_string(bf, Vector2(tx, r.position.y + 76), _subtitle(), HORIZONTAL_ALIGNMENT_LEFT, tw, 14, Palette.INK_SOFT)
+			draw_string(bf, Vector2(tx, r.position.y + 76), _subtitle(), HORIZONTAL_ALIGNMENT_LEFT, tw, 15 if UiTheme.mobile else 14, Palette.INK_SOFT)
 			var hint_a := 0.55 + pulse * 0.45 if _hover else 0.55
-			draw_string(bf, Vector2(tx, r.position.y + 100), "Clique para seguir", HORIZONTAL_ALIGNMENT_LEFT, tw, 12, Color(Palette.INK_SOFT, hint_a))
+			draw_string(bf, Vector2(tx, r.position.y + 100), "Clique para seguir", HORIZONTAL_ALIGNMENT_LEFT, tw, UiTheme.fs(12), Color(Palette.INK_SOFT, hint_a))
 			_rounded_outline(r, 10.0, col.darkened(0.15), 3 if _hover else 2)
 
 		func _draw_medallion() -> void:
@@ -665,7 +665,7 @@ class MapCanvas:
 			if is_current:
 				var bf := UiTheme.body_font if UiTheme.body_font != null else ThemeDB.fallback_font
 				var w := bf.get_string_size("Você", HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
-				draw_string(bf, Vector2(c.x - w * 0.5, size.y + 12), "Você", HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Palette.BONE_LIGHT)
+				draw_string(bf, Vector2(c.x - w * 0.5, size.y + 12), "Você", HORIZONTAL_ALIGNMENT_LEFT, -1, UiTheme.fs(13), Palette.BONE_LIGHT)
 
 		## Retrato do chefe recortado em círculo (só se o jogador já conhece o monstro).
 		func _boss_portrait(c: Vector2, r: float, alpha: float) -> bool:

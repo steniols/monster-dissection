@@ -26,7 +26,22 @@ func _ready() -> void:
 	root.offset_top = 20
 	root.offset_bottom = -20
 	root.add_theme_constant_override("separation", 14)
-	add_child(root)
+	if UiTheme.mobile:
+		# texto maior: espaços menores, e rola se a prateleira tiver muitos materiais
+		root.add_theme_constant_override("separation", 8)
+		var scroll := ScrollContainer.new()
+		scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
+		scroll.offset_left = 32
+		scroll.offset_right = -32
+		scroll.offset_top = 8
+		scroll.offset_bottom = -8
+		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		root.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		root.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		scroll.add_child(root)
+		add_child(scroll)
+	else:
+		add_child(root)
 
 	var top := HBoxContainer.new()
 	root.add_child(top)
@@ -171,7 +186,7 @@ func _station(title: String, motif: StringName, accent: Color, desc: String, act
 	h.add_child(art)
 	var v := VBoxContainer.new()
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	v.add_theme_constant_override("separation", 6)
+	v.add_theme_constant_override("separation", 2 if UiTheme.mobile else 6)
 	h.add_child(v)
 	v.add_child(UiTheme.make_label(title, 21, Palette.BONE_LIGHT, true))
 	if notice != "":
@@ -275,7 +290,7 @@ func _choose_region() -> void:
 				# o nível escolhido fica dourado
 				nb.theme_type_variation = "GoldButton" if lvl == max_ng else ""
 				nb.custom_minimum_size = Vector2(76, 40)
-				nb.add_theme_font_size_override("font_size", 13)
+				nb.add_theme_font_size_override("font_size", UiTheme.fs(13))
 				ng_btns.append(nb)
 				ng_row.add_child(nb)
 				nb.pressed.connect(func():

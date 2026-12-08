@@ -124,7 +124,7 @@ func _refresh() -> void:
 		b.text = "%s ×%d" % [part.display_name, Profile.get_material(id)]
 		b.icon = null
 		b.custom_minimum_size = Vector2(150, 40)
-		b.add_theme_font_size_override("font_size", 14)
+		b.add_theme_font_size_override("font_size", UiTheme.fs(14))
 		b.add_theme_color_override("font_color", Family.get_color(part.family))
 		b.tooltip_text = "%s (%s)\n%s" % [part.display_name, Family.get_name_of(part.family), part.description]
 		b.disabled = available <= 0
